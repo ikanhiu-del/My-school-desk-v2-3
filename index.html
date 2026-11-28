@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My School Desk 2.3</title>
-
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#6575d9">
 <style>
 :root {
   --accent: #6575d9;
@@ -1209,6 +1210,15 @@ renderCalendar();
 renderSchedule();
 renderStatistics();
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => {
+        console.error("PWA registration failed:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
