@@ -1,0 +1,19 @@
+{
+  "name": "My School Desk",
+  "short_name": "School Desk",
+  "description": "Organize your tasks, organize your day.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5fb",
+  "theme_color": "#6575d9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
