@@ -41,7 +41,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   background-image: var(--wallpaper);
   background-size: cover;
@@ -1063,8 +1063,7 @@ function applySettings() {
     wallpaper = `url("${settings.customWallpaper}")`;
   }
 
-  document.documentElement.style.setProperty("--wallpaper", wallpaper || "none");
-
+document.documentElement.style.setProperty("--wallpaper", wallpaper || "none");
   $("themeSelect").value = settings.theme;
   $("accentPicker").value = settings.accent;
   $("wallOpacity").value = settings.opacity;
