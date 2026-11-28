@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My School Desk 2.3</title>
-
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#6575d9">
 <style>
 :root {
   --accent: #6575d9;
@@ -55,6 +56,8 @@ button { cursor: pointer; }
   max-width: 1200px;
   margin: auto;
   padding: 20px;
+  position: relative;
+  z-index: 1;
 }
 
 header {
@@ -1060,8 +1063,7 @@ function applySettings() {
     wallpaper = `url("${settings.customWallpaper}")`;
   }
 
-  document.documentElement.style.setProperty("--wallpaper",wallpaper ? `"${wallpaper}"` : "none");
-
+document.documentElement.style.setProperty("--wallpaper", wallpaper || "none");
   $("themeSelect").value = settings.theme;
   $("accentPicker").value = settings.accent;
   $("wallOpacity").value = settings.opacity;
@@ -1099,7 +1101,7 @@ $("wallpaperUpload").addEventListener("change",e => {
   const file = e.target.files[0];
   if (!file) return;
 
-  if (!file.type.startsWith("image/")) {
+ if (!(file.type && file.type.startsWith("image/")) && !/\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)) {
     alert("Pilih file gambar.");
     return;
   }
@@ -1209,6 +1211,15 @@ renderCalendar();
 renderSchedule();
 renderStatistics();
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => {
+        console.error("PWA registration failed:", error);
+      });
+  });
+}
+</script>
 </body>
 </html>
